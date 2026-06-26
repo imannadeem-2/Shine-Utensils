@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Shine Utensils</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag me-2" style="color:var(--primary)"></i>Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span>Rs. 0</span>
+        </div>
+        <button class="shimmer-btn w-100" onclick="showToast('Coming Soon','Checkout feature will be available soon!','warning')"><i class="fas fa-credit-card me-2"></i>Checkout</button>
+    </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Shine <span>Utensils</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="discounts.html">Discounts</a></li>
+                <li class="nav-item"><a class="nav-link" href="comparison.html">Compare</a></li>
+                <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item ms-2">
+                    <div class="cart-icon-nav" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" style="display:none">0</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="section pt-5 mt-5" style="background: linear-gradient(135deg, #f5ebe0 0%, #fdf8f3 100%);">
+    <div class="container pt-5">
+        <div class="text-center reveal">
+            <div class="section-label">Who We Are</div>
+            <h1 class="section-title">About <span class="gradient-text">Shine Utensils</span></h1>
+            <p class="section-desc">A legacy of quality, trust, and excellence since 2009.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 reveal">
+                <img src="https://i.pinimg.com/736x/40/b6/d7/40b6d78c08215f0f4781fc7f9d5220e6.jpg" alt="Store" class="img-fluid about-hero-img" style="border:4px solid rgba(255,255,255,0.6); max-height:600px; object-fit:cover; MAX-WIDTH:100%;">
+            </div>
+            <div class="col-lg-6 reveal">
+                <div class="section-label">Our Story</div>
+                <h2 class="mb-4 fw-bold">From a Small Shop to a <span class="gradient-text">National Brand</span></h2>
+                <p class="text-muted mb-4" style="line-height:1.9;">Shine Utensils began in 2009 as a small family shop in Lahore. Our commitment to honest prices and uncompromising quality transformed us into Pakistan's most trusted kitchenware brand.</p>
+                <p class="text-muted mb-4" style="line-height:1.9;">With 8 branches across major cities, we now serve thousands of households and commercial kitchens with everything from daily essentials to luxury imported dining sets.</p>
+                <div class="row g-4 mt-2">
+                    <div class="col-6">
+                        <div class="glass-card p-4 text-center">
+                            <h3 class="gradient-text fw-bold">15+</h3>
+                            <p class="text-muted small mb-0">Years of Excellence</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="glass-card p-4 text-center">
+                            <h3 class="gradient-text fw-bold">8</h3>
+                            <p class="text-muted small mb-0">Branches Nationwide</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: linear-gradient(180deg, #fff 0%, #f5f0eb 100%);">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6 reveal">
+                <div class="glass-card h-100 tilt-card">
+                    <div class="d-flex align-items-center mb-4">
+                        <div style="width:70px;height:70px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:20px;display:flex;align-items:center;justify-content:center;" class="me-4 shadow">
+                            <i class="fas fa-bullseye fa-2x text-white"></i>
+                        </div>
+                        <h3 class="mb-0 fw-bold">Our Mission</h3>
+                    </div>
+                    <p class="text-muted" style="line-height:1.9;">To provide every household and commercial kitchen in Pakistan with premium quality utensils that combine durability, functionality, and elegant design — all at prices that respect your budget.</p>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="glass-card h-100 tilt-card">
+                    <div class="d-flex align-items-center mb-4">
+                        <div style="width:70px;height:70px;background:linear-gradient(135deg,var(--accent-gold),#9A5E2A);border-radius:20px;display:flex;align-items:center;justify-content:center;" class="me-4 shadow">
+                            <i class="fas fa-eye fa-2x text-white"></i>
+                        </div>
+                        <h3 class="mb-0 fw-bold">Our Vision</h3>
+                    </div>
+                    <p class="text-muted" style="line-height:1.9;">To become the most recognized kitchenware brand across South Asia, known for innovation, sustainability, and an unwavering commitment to customer delight in every product we sell.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">Our Presence</div>
+            <h2 class="section-title">Branch Locations</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="glass-card text-center tilt-card">
+                    <i class="fas fa-store fa-3x mb-3" style="color:var(--primary)"></i>
+                    <h5 class="fw-bold">Lahore</h5>
+                    <p class="text-muted small mt-2 mb-1">Main Market, Gulberg III</p>
+                    <p class="small fw-bold" style="color:var(--primary)">042-111-SHINE</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="glass-card text-center tilt-card">
+                    <i class="fas fa-store fa-3x mb-3" style="color:var(--primary)"></i>
+                    <h5 class="fw-bold">Karachi</h5>
+                    <p class="text-muted small mt-2 mb-1">Tariq Road, PECHS</p>
+                    <p class="small fw-bold" style="color:var(--primary)">021-111-SHINE</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="glass-card text-center tilt-card">
+                    <i class="fas fa-store fa-3x mb-3" style="color:var(--primary)"></i>
+                    <h5 class="fw-bold">Islamabad</h5>
+                    <p class="text-muted small mt-2 mb-1">Blue Area, Jinnah Ave</p>
+                    <p class="small fw-bold" style="color:var(--primary)">051-111-SHINE</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="glass-card text-center tilt-card">
+                    <i class="fas fa-store fa-3x mb-3" style="color:var(--primary)"></i>
+                    <h5 class="fw-bold">Rawalpindi</h5>
+                    <p class="text-muted small mt-2 mb-1">Saddar, Main Bazaar</p>
+                    <p class="small fw-bold" style="color:var(--primary)">051-222-SHINE</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: linear-gradient(180deg, #f5f0eb 0%, #fff 100%);">
+    <div class="container">
+        <div class="section-header reveal text-center">
+            <div class="section-label">Visit Us</div>
+            <h2 class="section-title">Find Our <span class="gradient-text">Main Store</span></h2>
+            <p class="section-desc">Located in the heart of Gulberg, Lahore. Drop by and explore our collection!</p>
+        </div>
+        <div class="row justify-content-center reveal">
+            <div class="col-lg-10">
+                <div class="glass-card p-0 overflow-hidden rounded-5 shadow-lg" style="border: 2px solid rgba(139,90,43,0.1);">
+                    <div class="ratio ratio-21x9" style="min-height: 450px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13610.722574594003!2d74.341455!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sGulberg%2C%20Lahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1718280000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h5 class="fw-bold mb-2"><i class="fas fa-map-marker-alt text-danger me-2"></i>Shine Utensils — Main Branch</h5>
+                        <p class="text-muted mb-1">Main Market, Gulberg III, Lahore, Punjab, Pakistan</p>
+                        <p class="text-muted small mb-0"><i class="fas fa-clock me-2" style="color:var(--primary)"></i>Open Daily: 10:00 AM — 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="footer-brand">Shine <span style="color:var(--accent-gold)">Utensils</span></div>
+                <p>Premium kitchen and dining essentials since 2009.</p>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Quick Links</h5>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="categories.html">Categories</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Support</h5>
+                <a href="products.html">Products</a>
+                <a href="comparison.html">Compare</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="discounts.html">Discounts</a>
+            </div>
+            <div class="col-lg-4 col-md-4 mb-4">
+                <h5>Contact</h5>
+                <p class="small"><i class="fas fa-phone me-2"></i> 042-111-SHINE</p>
+                <p class="small"><i class="fas fa-envelope me-2"></i> info@shineutensils.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 Shine Utensils. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<div id="ai-agent-widget">
+    <!-- Floating Chat Button -->
+    <div class="ai-agent-btn" id="aiAgentBtn" onclick="toggleAIAgent()">
+        <i class="fas fa-robot"></i>
+        <span class="ai-agent-pulse"></span>
+        <span class="ai-agent-tooltip">Ask AI Assistant</span>
+    </div>
+    
+    <!-- Chat Window -->
+    <div class="ai-agent-window" id="aiAgentWindow">
+        <!-- Header -->
+        <div class="ai-agent-header">
+            <div class="ai-agent-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="ai-agent-info">
+                <h5>Shine AI Assistant</h5>
+                <span class="ai-agent-status"><i class="fas fa-circle"></i> Online</span>
+            </div>
+            <div class="ai-agent-controls">
+                <button onclick="minimizeAIAgent()" title="Minimize"><i class="fas fa-minus"></i></button>
+                <button onclick="toggleAIAgent()" title="Close"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        
+        <!-- Messages Area -->
+        <div class="ai-agent-messages" id="aiAgentMessages">
+            <div class="ai-message bot">
+                <div class="ai-message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-message-content">
+                    <p>👋 Hello! I'm your <strong>Shine AI Assistant</strong>. I can help you with:</p>
+                    <ul>
+                        <li>🛒 Product information & recommendations</li>
+                        <li>📦 Order tracking & cart help</li>
+                        <li>💰 Discounts & deals info</li>
+                        <li>📍 Store locations & contact</li>
+                        <li>🔧 Product comparisons</li>
+                    </ul>
+                    <p>How can I assist you today?</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="ai-agent-quick-actions" id="aiAgentQuickActions">
+            <button onclick="sendQuickMessage('Show me kitchen products')">Kitchen</button>
+            <button onclick="sendQuickMessage('Show me dining products')">Dining</button>
+            <button onclick="sendQuickMessage('What discounts are available?')">Discounts</button>
+            <button onclick="sendQuickMessage('Compare steel pots')">Compare</button>
+        </div>
+        
+        <!-- Typing Indicator -->
+        <div class="ai-agent-typing" id="aiAgentTyping" style="display:none;">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <span>AI is thinking...</span>
+        </div>
+        
+        <!-- Input Area -->
+        <div class="ai-agent-input">
+            <input type="text" id="aiAgentInput" placeholder="Type your message..." onkeypress="handleAIAgentKeyPress(event)">
+            <button onclick="sendAIAgentMessage()" class="ai-agent-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- Owner Login Modal -->
+<div class="ai-agent-owner-modal" id="aiOwnerModal">
+    <div class="ai-agent-owner-content">
+        <div class="ai-agent-owner-header">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Owner Access Required</h4>
+            <p>This area contains sensitive business information.</p>
+        </div>
+        <div class="ai-agent-owner-form">
+            <input type="password" id="aiOwnerPassword" placeholder="Enter owner password" onkeypress="handleOwnerKeyPress(event)">
+            <button onclick="verifyOwnerPassword()"><i class="fas fa-unlock"></i> Access Dashboard</button>
+            <p class="ai-owner-error" id="aiOwnerError"></p>
+        </div>
+        <button class="ai-agent-owner-close" onclick="closeOwnerModal()"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+
+<!-- Owner Dashboard (Hidden by default) -->
+<div class="ai-agent-owner-dashboard" id="aiOwnerDashboard">
+    <div class="ai-owner-dash-header">
+        <h4><i class="fas fa-chart-line"></i> Owner Dashboard</h4>
+        <button onclick="closeOwnerDashboard()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-owner-dash-content" id="aiOwnerDashContent">
+        <!-- Stock info, orders, analytics will be loaded here -->
+    </div>
+</div>
+</body>
+</html>

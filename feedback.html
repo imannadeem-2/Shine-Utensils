@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Shine Utensils</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag me-2" style="color:var(--primary)"></i>Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span>Rs. 0</span>
+        </div>
+        <button class="shimmer-btn w-100" onclick="showToast('Coming Soon','Checkout feature will be available soon!','warning')"><i class="fas fa-credit-card me-2"></i>Checkout</button>
+    </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Shine <span>Utensils</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="discounts.html">Discounts</a></li>
+                <li class="nav-item"><a class="nav-link" href="comparison.html">Compare</a></li>
+                <li class="nav-item"><a class="nav-link active" href="feedback.html">Feedback</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item ms-2">
+                    <div class="cart-icon-nav" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" style="display:none">0</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="section pt-5 mt-5" style="background: linear-gradient(135deg, #f5ebe0 0%, #fdf8f3 100%);">
+    <div class="container pt-5">
+        <div class="text-center reveal">
+            <div class="section-label">Reviews</div>
+            <h1 class="section-title">Customer <span class="gradient-text">Feedback</span></h1>
+            <p class="section-desc">Real experiences from real customers. Share yours too!</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Form -->
+            <div class="col-lg-5 reveal">
+                <div class="glass-card position-relative">
+                    <h4 class="mb-4 fw-bold"><i class="fas fa-pen-to-square me-2" style="color:var(--primary)"></i>Write a Review</h4>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Your Name</label>
+                            <input type="text" class="form-control form-control-lg" placeholder="Enter your name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" class="form-control form-control-lg" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Product Purchased</label>
+                            <select class="form-select form-control-lg" required>
+                                <option value="">Select a product</option>
+                                <option>Steel Pot Premium</option>
+                                <option>Non-Stick Frying Pan</option>
+                                <option>Luxury Dinner Set</option>
+                                <option>Pressure Cooker 5L</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Your Rating</label>
+                            <div class="star-rating mb-2">
+                                <i class="fas fa-star text-muted" data-rating="1"></i>
+                                <i class="fas fa-star text-muted" data-rating="2"></i>
+                                <i class="fas fa-star text-muted" data-rating="3"></i>
+                                <i class="fas fa-star text-muted" data-rating="4"></i>
+                                <i class="fas fa-star text-muted" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="ratingValue" value="0">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Comments</label>
+                            <textarea class="form-control form-control-lg" rows="4" placeholder="Share your experience..." required></textarea>
+                        </div>
+                        <button type="submit" class="shimmer-btn w-100"><i class="fas fa-paper-plane me-2"></i>Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Reviews -->
+            <div class="col-lg-7 reveal">
+                <h4 class="mb-4 fw-bold"><i class="fas fa-comments me-2" style="color:var(--primary)"></i>Recent Reviews</h4>
+
+                <div class="feedback-card mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="avatar-ring me-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="User">
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Ahmed Khan</h6>
+                            <small class="text-muted">Steel Pot Premium</small>
+                        </div>
+                        <div class="ms-auto star-glow">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-0">"Absolutely amazing quality! The 2-year warranty gives me complete peace of mind. Heat distribution is perfect."</p>
+                </div>
+
+                <div class="feedback-card mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="avatar-ring me-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="User">
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Sana Rafiq</h6>
+                            <small class="text-muted">Non-Stick Frying Pan</small>
+                        </div>
+                        <div class="ms-auto star-glow">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-0">"Great pan at a steal price with the Saturday 30% discount. Non-stick coating works like magic!"</p>
+                </div>
+
+                <div class="feedback-card">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="avatar-ring me-3">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="User">
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Fatima Ali</h6>
+                            <small class="text-muted">Luxury Dinner Set</small>
+                        </div>
+                        <div class="ms-auto star-glow">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-0">"Transformed my dining experience. Beautiful design and the packaging was perfect for gifting too."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="footer-brand">Shine <span style="color:var(--accent-gold)">Utensils</span></div>
+                <p>Premium kitchen and dining essentials since 2009.</p>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Quick Links</h5>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="categories.html">Categories</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Support</h5>
+                <a href="products.html">Products</a>
+                <a href="comparison.html">Compare</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="discounts.html">Discounts</a>
+            </div>
+            <div class="col-lg-4 col-md-4 mb-4">
+                <h5>Contact</h5>
+                <p class="small"><i class="fas fa-phone me-2"></i> 042-111-SHINE</p>
+                <p class="small"><i class="fas fa-envelope me-2"></i> info@shineutensils.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 Shine Utensils. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>'''

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shine Utensils | Premium Kitchen & Dining</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag me-2" style="color:var(--primary)"></i>Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span>Rs. 0</span>
+        </div>
+        <button class="shimmer-btn w-100" onclick="showToast('Coming Soon','Checkout feature will be available soon!','warning')"><i class="fas fa-credit-card me-2"></i>Checkout</button>
+    </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Shine <span>Utensils</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="discounts.html">Discounts</a></li>
+                <li class="nav-item"><a class="nav-link" href="comparison.html">Compare</a></li>
+                <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item ms-2">
+                    <div class="cart-icon-nav" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" style="display:none">0</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO SECTION - BEAUTIFUL WARM DESIGN ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center min-vh-100 pt-5">
+            <div class="col-lg-6 hero-content">
+                <div class="hero-badge"><i class="fas fa-fire me-2"></i>Flash Sale Live Now</div>
+                <h1 class="hero-title">Elevate Your <span class="gradient-text">Kitchen</span> Experience</h1>
+                <p class="hero-sub">Premium utensils crafted for modern homes. Discover cookware that combines durability, elegance, and unbeatable prices.</p>
+                <div class="d-flex flex-wrap">
+                    <a href="categories.html" class="shimmer-btn">Explore Collection</a>
+                    <a href="about.html" class="btn-outline-warm">Our Story</a>
+                </div>
+                <div class="row mt-5 pt-3 g-4">
+                    <div class="col-4">
+                        <h3 class="fw-bold gradient-text" style="font-weight: 2000;">15+</h3>
+                        <small style="color:var(--text-muted)">Years</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="fw-bold gradient-text" style="font-weight: 2000;">50K+</h3>
+                        <small style="color:var(--text-muted)">Customers</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="fw-bold gradient-text" style="font-weight: 2000;">8</h3>
+                        <small style="color:var(--text-muted)">Branches</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-image-area text-center position-relative">
+                <!-- Main Hero Image - Beautiful Beige Accent Chair -->
+                <img src="https://i.pinimg.com/736x/5d/e6/90/5de690ebfac9249f3f38a6ee6fb05fe3.jpg" 
+                     alt="Premium Kitchen Collection" 
+                     class="img-fluid hero-main-img" 
+                     style="max-height: 550px; object-fit: cover;">
+                
+                <!-- Floating Discount Card -->
+                <div class="hero-float-card discount">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                             style="width:45px;height:45px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));">
+                            <i class="fas fa-percent text-white"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-dark">Up to 30% OFF</div>
+                            <div class="small text-muted">This Saturday</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating Rating Card -->
+                <div class="hero-float-card rating">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <span class="fw-bold">4.9</span>
+                    </div>
+                    <div class="small text-muted">50,000+ Reviews</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section" id="categories">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">Collections</div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-desc">From everyday cooking to luxury dining, find your perfect match.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 reveal">
+                <a href="categories.html#kitchen" class="text-decoration-none">
+                    <div class="cat-card">
+                        <img src="https://i.pinimg.com/1200x/86/1b/d7/861bd7d7088917744293aea863cfb663.jpg" alt="Kitchen">
+                        <div class="cat-overlay">
+                            <h3>Kitchen Utensils</h3>
+                            <p>Cooking Pots, Frying Pans, Pressure Cookers & more</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 reveal">
+                <a href="categories.html#dining" class="text-decoration-none">
+                    <div class="cat-card">
+                        <img src="https://i.pinimg.com/736x/76/0f/a0/760fa0c6e6a214ea9152afc01fe1bb56.jpg" alt="Dining">
+                        <div class="cat-overlay">
+                            <h3>Dining Utensils</h3>
+                            <p>Plates, Bowls, Glasses & Serving Trays</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 reveal">
+                <a href="categories.html#steel" class="text-decoration-none">
+                    <div class="cat-card">
+                        <img src="https://i.pinimg.com/736x/57/9c/5e/579c5e279effc55892243795dbe7eb20.jpg" alt="Steel">
+                        <div class="cat-overlay">
+                            <h3>Steel Utensils</h3>
+                            <p>Premium Stainless Steel Collection</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="section" style="background: linear-gradient(180deg, #fff 0%, #f5f0eb 100%);">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">Trending Now</div>
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-desc">Handpicked favorites flying off our shelves. Click any card for details!</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('frying-pan')" data-category="kitchen">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/89/d0/cd/89d0cd54342dabd0bb875126e2707882.jpg" alt="Pan">
+                        <span class="discount-badge">-20%</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('frying-pan', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Non-Stick</div>
+                        <h5 class="product-name">Premium Frying Pan</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="product-price">Rs. 1,800</span>
+                            <span class="product-old">Rs. 2,250</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('dinner-set')" data-category="dining">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/736x/af/ce/38/afce38f28d918ebba1c5582dd88a556c.jpg" alt="Dinner">
+                        <span class="discount-badge">-15%</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('dinner-set', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Premium</div>
+                        <h5 class="product-name">Luxury Dinner Set</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="product-price">Rs. 5,000</span>
+                            <span class="product-old">Rs. 5,900</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('premium')" data-category="steel">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/736x/30/fa/5f/30fa5f45de3c4afa442ccaa1b1f7424e.jpg" alt="Pot">
+                        <button class="add-to-cart-btn" onclick="addToCart('premium', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Steel</div>
+                        <h5 class="product-name">Steel Pot Premium</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="product-price">Rs. 2,500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('pressure-cooker')" data-category="kitchen">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/34/7c/b3/347cb3fdaf1eceae69392dd5376bed5a.jpg" alt="Cooker">
+                        <span class="discount-badge">-30%</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('pressure-cooker', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Kitchen</div>
+                        <h5 class="product-name">Pressure Cooker 5L</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="product-price">Rs. 3,200</span>
+                            <span class="product-old">Rs. 4,600</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5 reveal">
+            <a href="products.html" class="shimmer-btn"><i class="fas fa-th-large me-2"></i>View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LIMITED TIME OFFER BANNER ===== -->
+<section class="section">
+    <div class="container">
+        <div class="limited-offer-banner reveal">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="offer-badge"><i class="fas fa-clock me-2"></i>Limited Time Offer</div>
+                    <h2 class="fw-bold mb-3" style="font-size:2.5rem;color:var(--text);">Up to <span class="gradient-text">40% Off</span> on Bestsellers</h2>
+                    <p class="text-muted mb-4" style="max-width:450px;">Discover our handpicked collection of premium kitchen and dining essentials at unbeatable prices. Don't miss out!</p>
+                    <a href="products.html" class="shimmer-btn">Grab the Deal <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+                <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                    <img src="https://i.pinimg.com/736x/0a/52/5f/0a525fe2d636ff15cea8416ba132644a.jpg" 
+                         alt="Elegant Living Room" 
+                         class="img-fluid rounded-4 shadow-lg"
+                         style="max-height:350px; max-width:100%; object-fit:cover;border:4px solid rgba(255,255,255,0.6);">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FLASH DISCOUNTS ===== -->
+<section class="section" style="background: linear-gradient(180deg, #fcc38a 0%, #f4f3f2 100%);">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">Limited Time</div>
+            <h2 class="section-title">Weekly Flash Deals</h2>
+            <p class="section-desc">Massive discounts every day. Don't miss out!</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg col-md-4 col-6 reveal">
+                <div class="flash-card" data-day="Monday">
+                    <div class="flash-day">Monday</div>
+                    <div class="flash-percent">10%</div>
+                    <div class="flash-label">Kitchen Items</div>
+                </div>
+            </div>
+            <div class="col-lg col-md-4 col-6 reveal">
+                <div class="flash-card" data-day="Tuesday">
+                    <div class="flash-day">Tuesday</div>
+                    <div class="flash-percent">15%</div>
+                    <div class="flash-label">Steel Range</div>
+                </div>
+            </div>
+            <div class="col-lg col-md-4 col-6 reveal">
+                <div class="flash-card" data-day="Wednesday">
+                    <div class="flash-day">Wednesday</div>
+                    <div class="flash-percent">20%</div>
+                    <div class="flash-label">Non-Stick</div>
+                </div>
+            </div>
+            <div class="col-lg col-md-4 col-6 reveal">
+                <div class="flash-card" data-day="Thursday">
+                    <div class="flash-day">Thursday</div>
+                    <div class="flash-percent">10%</div>
+                    <div class="flash-label">Storewide</div>
+                </div>
+            </div>
+            <div class="col-lg col-md-4 col-6 reveal">
+                <div class="flash-card" data-day="Friday">
+                    <div class="flash-day">Friday</div>
+                    <div class="flash-percent">25%</div>
+                    <div class="flash-label">Premium Sets</div>
+                </div>
+            </div>
+            <div class="col-lg col-md-4 col-6 reveal">
+                <div class="flash-card" data-day="Saturday">
+                    <div class="flash-day">Saturday</div>
+                    <div class="flash-percent">30%</div>
+                    <div class="flash-label">MEGA SALE</div>
+                </div>
+            </div>
+            <div class="col-lg col-md-4 col-6 reveal">
+                <div class="flash-card" data-day="Sunday">
+                    <div class="flash-day">Sunday</div>
+                    <div class="flash-percent">15%</div>
+                    <div class="flash-label">Dining Items</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY CHOOSE ===== -->
+<section class="section" style="background: linear-gradient(180deg, #fff 0%, #f5f0eb 100%);">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">Our Promise</div>
+            <h2 class="section-title">Why Choose Shine?</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 reveal">
+                <div class="glass-card text-center tilt-card">
+                    <div class="mb-4 mx-auto" style="width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(139,90,43,0.2);">
+                        <i class="fas fa-medal fa-2x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold">Premium Quality</h4>
+                    <p class="text-muted mt-3">Rigorous quality checks ensure every product exceeds expectations.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="glass-card text-center tilt-card">
+                    <div class="mb-4 mx-auto" style="width:80px;height:80px;background:linear-gradient(135deg,var(--accent-gold),#9A5E2A);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(184,115,51,0.2);">
+                        <i class="fas fa-tags fa-2x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold">Best Prices</h4>
+                    <p class="text-muted mt-3">Weekly discounts up to 30% off on premium collections.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="glass-card text-center tilt-card">
+                    <div class="mb-4 mx-auto" style="width:80px;height:80px;background:linear-gradient(135deg,#7A9E6E,#5A8A4E);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(122,158,110,0.2);">
+                        <i class="fas fa-headset fa-2x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold">24/7 Support</h4>
+                    <p class="text-muted mt-3">Expert assistance across all 8 branches nationwide.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== TRUST BADGES ===== -->
+<section class="section" style="background: linear-gradient(180deg, #f5f0eb 0%, #fff 100%);">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="trust-badge">
+                    <div class="trust-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Free Shipping</h6>
+                        <p class="text-muted small mb-0">On orders over Rs. 3000</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="trust-badge">
+                    <div class="trust-icon"><i class="fas fa-undo"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Easy Returns</h6>
+                        <p class="text-muted small mb-0">30-day return policy</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="trust-badge">
+                    <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Secure Payment</h6>
+                        <p class="text-muted small mb-0">100% secure checkout</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 reveal">
+                <div class="trust-badge">
+                    <div class="trust-icon"><i class="fas fa-headset"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">24/7 Support</h6>
+                        <p class="text-muted small mb-0">Dedicated support team</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="footer-brand">Shine <span style="color:var(--accent-gold)">Utensils</span></div>
+                <p>Premium kitchen and dining essentials since 2009. Quality that shines through every meal.</p>
+                <div class="mt-4">
+                    <a href="#" class="me-3 text-white"><i class="fab fa-facebook-f fa-lg"></i></a>
+                    <a href="#" class="me-3 text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="me-3 text-white"><i class="fab fa-whatsapp fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Quick Links</h5>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="categories.html">Categories</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Support</h5>
+                <a href="products.html">Products</a>
+                <a href="comparison.html">Compare</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="discounts.html">Discounts</a>
+            </div>
+            <div class="col-lg-4 col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p class="small">Get flash sale alerts and exclusive offers.</p>
+                <form class="d-flex mt-3" onsubmit="event.preventDefault(); showToast('Subscribed!','You will receive our latest offers.','success');">
+                    <input type="email" class="form-control me-2 rounded-pill" placeholder="Your email" required>
+                    <button class="btn btn-primary rounded-pill px-4" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 Shine Utensils. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<div id="ai-agent-widget">
+    <!-- Floating Chat Button -->
+    <div class="ai-agent-btn" id="aiAgentBtn" onclick="toggleAIAgent()">
+        <i class="fas fa-robot"></i>
+        <span class="ai-agent-pulse"></span>
+        <span class="ai-agent-tooltip">Ask AI Assistant</span>
+    </div>
+    
+    <!-- Chat Window -->
+    <div class="ai-agent-window" id="aiAgentWindow">
+        <!-- Header -->
+        <div class="ai-agent-header">
+            <div class="ai-agent-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="ai-agent-info">
+                <h5>Shine AI Assistant</h5>
+                <span class="ai-agent-status"><i class="fas fa-circle"></i> Online</span>
+            </div>
+            <div class="ai-agent-controls">
+                <button onclick="minimizeAIAgent()" title="Minimize"><i class="fas fa-minus"></i></button>
+                <button onclick="toggleAIAgent()" title="Close"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        
+        <!-- Messages Area -->
+        <div class="ai-agent-messages" id="aiAgentMessages">
+            <div class="ai-message bot">
+                <div class="ai-message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-message-content">
+                    <p>👋 Hello! I'm your <strong>Shine AI Assistant</strong>. I can help you with:</p>
+                    <ul>
+                        <li>🛒 Product information & recommendations</li>
+                        <li>📦 Order tracking & cart help</li>
+                        <li>💰 Discounts & deals info</li>
+                        <li>📍 Store locations & contact</li>
+                        <li>🔧 Product comparisons</li>
+                    </ul>
+                    <p>How can I assist you today?</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="ai-agent-quick-actions" id="aiAgentQuickActions">
+            <button onclick="sendQuickMessage('Show me kitchen products')">Kitchen</button>
+            <button onclick="sendQuickMessage('Show me dining products')">Dining</button>
+            <button onclick="sendQuickMessage('What discounts are available?')">Discounts</button>
+            <button onclick="sendQuickMessage('Compare steel pots')">Compare</button>
+        </div>
+        
+        <!-- Typing Indicator -->
+        <div class="ai-agent-typing" id="aiAgentTyping" style="display:none;">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <span>AI is thinking...</span>
+        </div>
+        
+        <!-- Input Area -->
+        <div class="ai-agent-input">
+            <input type="text" id="aiAgentInput" placeholder="Type your message..." onkeypress="handleAIAgentKeyPress(event)">
+            <button onclick="sendAIAgentMessage()" class="ai-agent-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- Owner Login Modal -->
+<div class="ai-agent-owner-modal" id="aiOwnerModal">
+    <div class="ai-agent-owner-content">
+        <div class="ai-agent-owner-header">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Owner Access Required</h4>
+            <p>This area contains sensitive business information.</p>
+        </div>
+        <div class="ai-agent-owner-form">
+            <input type="password" id="aiOwnerPassword" placeholder="Enter owner password" onkeypress="handleOwnerKeyPress(event)">
+            <button onclick="verifyOwnerPassword()"><i class="fas fa-unlock"></i> Access Dashboard</button>
+            <p class="ai-owner-error" id="aiOwnerError"></p>
+        </div>
+        <button class="ai-agent-owner-close" onclick="closeOwnerModal()"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+
+<!-- Owner Dashboard (Hidden by default) -->
+<div class="ai-agent-owner-dashboard" id="aiOwnerDashboard">
+    <div class="ai-owner-dash-header">
+        <h4><i class="fas fa-chart-line"></i> Owner Dashboard</h4>
+        <button onclick="closeOwnerDashboard()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-owner-dash-content" id="aiOwnerDashContent">
+        <!-- Stock info, orders, analytics will be loaded here -->
+    </div>
+</div>
+</body>
+</html>

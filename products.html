@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | Shine Utensils</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag me-2" style="color:var(--primary)"></i>Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span>Rs. 0</span>
+        </div>
+        <button class="shimmer-btn w-100" onclick="showToast('Coming Soon','Checkout feature will be available soon!','warning')"><i class="fas fa-credit-card me-2"></i>Checkout</button>
+    </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Shine <span>Utensils</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="discounts.html">Discounts</a></li>
+                <li class="nav-item"><a class="nav-link" href="comparison.html">Compare</a></li>
+                <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item ms-2">
+                    <div class="cart-icon-nav" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" style="display:none">0</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="section pt-5 mt-5" style="background: linear-gradient(135deg, #f5ebe0 0%, #fdf8f3 100%);">
+    <div class="container pt-5">
+        <div class="text-center reveal">
+            <div class="section-label">Full Catalog</div>
+            <h1 class="section-title">All <span class="gradient-text">Products</span></h1>
+            <p class="section-desc">Click any product card to view full specifications and details.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Product 1: Premium Steel Pot -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('premium')" data-category="steel">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/49/f7/52/49f7522277ce595035e62eb8dfb9e378.jpg" alt="Premium Pot">
+                        <button class="add-to-cart-btn" onclick="addToCart('premium', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Steel</div>
+                        <h5 class="product-name">Steel Pot Premium</h5>
+                        <p class="text-muted small mb-2">304 Stainless | 5L | 1.5KG</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 2,500</span>
+                                <span class="product-old">Rs. 3,200</span>
+                            </div>
+                            <span class="badge bg-success rounded-pill">2Y Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2: Frying Pan -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('frying-pan')" data-category="kitchen">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/d0/75/68/d07568ba7a34678c1d55f12383cc5931.jpg" alt="Frying Pan">
+                        <span class="discount-badge">-20%</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('frying-pan', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Non-Stick</div>
+                        <h5 class="product-name">Premium Frying Pan</h5>
+                        <p class="text-muted small mb-2">Non-Stick Coated | 28cm</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 1,800</span>
+                                <span class="product-old">Rs. 2,250</span>
+                            </div>
+                            <span class="badge bg-info rounded-pill text-dark">1Y Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3: Dinner Set -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('dinner-set')" data-category="dining">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/e6/fc/22/e6fc2276e816ab757e258e35cccd83fa.jpg" alt="Dinner Set">
+                        <span class="discount-badge">-15%</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('dinner-set', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Premium</div>
+                        <h5 class="product-name">Luxury Dinner Set</h5>
+                        <p class="text-muted small mb-2">Porcelain | 24 Pieces</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 5,000</span>
+                                <span class="product-old">Rs. 5,900</span>
+                            </div>
+                            <span class="badge bg-warning rounded-pill text-dark">2Y Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 4: Pressure Cooker -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('pressure-cooker')" data-category="kitchen">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/02/34/19/023419c15ce08ef31e3d9046493ce7a4.jpg" alt="Pressure Cooker">
+                        <span class="discount-badge">-30%</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('pressure-cooker', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Kitchen</div>
+                        <h5 class="product-name">Pressure Cooker 5L</h5>
+                        <p class="text-muted small mb-2">Aluminum | 5L | ISI Certified</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 3,200</span>
+                                <span class="product-old">Rs. 4,600</span>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">3Y Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 5: Kettle -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('kettle')" data-category="kitchen">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/68/65/c4/6865c45cdc708161cbd372e240db83af.jpg" alt="Kettle">
+                        <button class="add-to-cart-btn" onclick="addToCart('kettle', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Basic</div>
+                        <h5 class="product-name">Steel Kettle</h5>
+                        <p class="text-muted small mb-2">Stainless Steel | 2L</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 1,200</span>
+                                <span class="product-old">Rs. 1,500</span>
+                            </div>
+                            <span class="badge bg-success rounded-pill">1Y Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 6: Serving Tray -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('serving-tray')" data-category="dining">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/f0/20/33/f02033748378dc4dc79d1255e4d0cbe6.jpg" alt="Serving Tray">
+                        <button class="add-to-cart-btn" onclick="addToCart('serving-tray', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Standard</div>
+                        <h5 class="product-name">Wooden Serving Tray</h5>
+                        <p class="text-muted small mb-2">Wooden | Round | 16 inch</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 900</span>
+                                <span class="product-old">Rs. 1,100</span>
+                            </div>
+                            <span class="badge bg-info rounded-pill text-dark">2Y Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 7: Glass Set -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('glass-set')" data-category="dining">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/de/08/b6/de08b6f1be5a55e214ba81e2eb60c577.jpg" alt="Glass Set">
+                        <span class="discount-badge">-21%</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('glass-set', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Dining</div>
+                        <h5 class="product-name">Crystal Glass Set</h5>
+                        <p class="text-muted small mb-2">Crystal Glass | Set of 6</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 2,200</span>
+                                <span class="product-old">Rs. 2,800</span>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">1Y Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 8: Basic Pot -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="product-card tilt-card" onclick="openProductModal('basic')" data-category="steel">
+                    <div class="product-img-wrap">
+                        <img src="https://i.pinimg.com/1200x/72/47/00/7247007368e7a47eb88eaa29b6918d76.jpg" alt="Basic Pot">
+                        <button class="add-to-cart-btn" onclick="addToCart('basic', event)"><i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Steel</div>
+                        <h5 class="product-name">Steel Pot Basic</h5>
+                        <p class="text-muted small mb-2">Standard Steel | 3L</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="product-price">Rs. 1,500</span>
+                                <span class="product-old">Rs. 1,800</span>
+                            </div>
+                            <span class="badge bg-warning rounded-pill text-dark">6M Warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="footer-brand">Shine <span style="color:var(--accent-gold)">Utensils</span></div>
+                <p>Premium kitchen and dining essentials since 2009.</p>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Quick Links</h5>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="categories.html">Categories</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                <h5>Support</h5>
+                <a href="products.html">Products</a>
+                <a href="comparison.html">Compare</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="discounts.html">Discounts</a>
+            </div>
+            <div class="col-lg-4 col-md-4 mb-4">
+                <h5>Contact</h5>
+                <p class="small"><i class="fas fa-phone me-2"></i> 042-111-SHINE</p>
+                <p class="small"><i class="fas fa-envelope me-2"></i> info@shineutensils.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 Shine Utensils. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<div id="ai-agent-widget">
+    <!-- Floating Chat Button -->
+    <div class="ai-agent-btn" id="aiAgentBtn" onclick="toggleAIAgent()">
+        <i class="fas fa-robot"></i>
+        <span class="ai-agent-pulse"></span>
+        <span class="ai-agent-tooltip">Ask AI Assistant</span>
+    </div>
+    
+    <!-- Chat Window -->
+    <div class="ai-agent-window" id="aiAgentWindow">
+        <!-- Header -->
+        <div class="ai-agent-header">
+            <div class="ai-agent-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="ai-agent-info">
+                <h5>Shine AI Assistant</h5>
+                <span class="ai-agent-status"><i class="fas fa-circle"></i> Online</span>
+            </div>
+            <div class="ai-agent-controls">
+                <button onclick="minimizeAIAgent()" title="Minimize"><i class="fas fa-minus"></i></button>
+                <button onclick="toggleAIAgent()" title="Close"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        
+        <!-- Messages Area -->
+        <div class="ai-agent-messages" id="aiAgentMessages">
+            <div class="ai-message bot">
+                <div class="ai-message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-message-content">
+                    <p>👋 Hello! I'm your <strong>Shine AI Assistant</strong>. I can help you with:</p>
+                    <ul>
+                        <li>🛒 Product information & recommendations</li>
+                        <li>📦 Order tracking & cart help</li>
+                        <li>💰 Discounts & deals info</li>
+                        <li>📍 Store locations & contact</li>
+                        <li>🔧 Product comparisons</li>
+                    </ul>
+                    <p>How can I assist you today?</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="ai-agent-quick-actions" id="aiAgentQuickActions">
+            <button onclick="sendQuickMessage('Show me kitchen products')">Kitchen</button>
+            <button onclick="sendQuickMessage('Show me dining products')">Dining</button>
+            <button onclick="sendQuickMessage('What discounts are available?')">Discounts</button>
+            <button onclick="sendQuickMessage('Compare steel pots')">Compare</button>
+        </div>
+        
+        <!-- Typing Indicator -->
+        <div class="ai-agent-typing" id="aiAgentTyping" style="display:none;">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <span>AI is thinking...</span>
+        </div>
+        
+        <!-- Input Area -->
+        <div class="ai-agent-input">
+            <input type="text" id="aiAgentInput" placeholder="Type your message..." onkeypress="handleAIAgentKeyPress(event)">
+            <button onclick="sendAIAgentMessage()" class="ai-agent-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- Owner Login Modal -->
+<div class="ai-agent-owner-modal" id="aiOwnerModal">
+    <div class="ai-agent-owner-content">
+        <div class="ai-agent-owner-header">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Owner Access Required</h4>
+            <p>This area contains sensitive business information.</p>
+        </div>
+        <div class="ai-agent-owner-form">
+            <input type="password" id="aiOwnerPassword" placeholder="Enter owner password" onkeypress="handleOwnerKeyPress(event)">
+            <button onclick="verifyOwnerPassword()"><i class="fas fa-unlock"></i> Access Dashboard</button>
+            <p class="ai-owner-error" id="aiOwnerError"></p>
+        </div>
+        <button class="ai-agent-owner-close" onclick="closeOwnerModal()"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+
+<!-- Owner Dashboard (Hidden by default) -->
+<div class="ai-agent-owner-dashboard" id="aiOwnerDashboard">
+    <div class="ai-owner-dash-header">
+        <h4><i class="fas fa-chart-line"></i> Owner Dashboard</h4>
+        <button onclick="closeOwnerDashboard()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-owner-dash-content" id="aiOwnerDashContent">
+        <!-- Stock info, orders, analytics will be loaded here -->
+    </div>
+</div>
+</body>
+</html>
